@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>智检行者 · 老人跌倒监测 APP 交互原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span>信号 82% · 电量 76%</span>
+      </div>
+      <header class="appbar">
+        <div class="appbar-sub">智检行者 | 监护人：张玮城（主监护）</div>
+        <div class="appbar-title" id="pageTitle">老人跌倒监测</div>
+      </header>
+
+      <main id="view" class="view" aria-live="polite"></main>
+
+      <nav class="tabbar" id="tabbar">
+        <button class="tab active" data-tab="monitor"><span class="ico">□</span>监测</button>
+        <button class="tab" data-tab="alarm"><span class="ico">△</span>告警<i class="badge" id="badge">1</i></button>
+        <button class="tab" data-tab="archive"><span class="ico">▤</span>档案</button>
+        <button class="tab" data-tab="mine"><span class="ico">◎</span>我的</button>
+      </nav>
+    </div>
+    <aside class="note">
+      <b>智检行者 · 课程设计 APP 交互原型</b><br>
+      项目：基于毫米波雷达的老人跌倒监测 APP 数据库设计<br>
+      口径：12 个数据结构 / 84 个数据项 · 13 个关系模式 · 8 类子模式<br>
+      风格：黑白专利附图线稿 · 点击底部四 Tab 与告警处置按钮体验闭环<br>
+      对应报告界面：UI-01 ～ UI-07
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
