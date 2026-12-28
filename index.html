@@ -2,38 +2,53 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>智检行者 · 老人跌倒监测 APP 交互原型</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F6FB">
+  <title>轻哨 · 老人跌倒守护</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="stage">
-    <div class="phone" id="phone">
-      <div class="statusbar">
-        <span>9:41</span>
-        <span>信号 82% · 电量 76%</span>
+    <div class="device">
+      <div class="screen" id="screen">
+        <div class="statusbar">
+          <span class="sb-time">9:41</span>
+          <span class="island" aria-hidden="true"></span>
+          <span class="sb-icons" aria-hidden="true">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 4.2a9.6 9.6 0 0 1 13.6 0"/><path d="M3.6 6.6a6 6 0 0 1 8.8 0"/><path d="M6 9a2.6 2.6 0 0 1 4 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13"><rect x="0.6" y="0.6" width="22" height="11.8" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="2.2" y="2.2" width="16.5" height="8.6" rx="2" fill="currentColor"/><path d="M24.3 4.5v4a1.3 1.3 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <header class="topbar" id="topbar"></header>
+
+        <main id="view" class="view" aria-live="polite"></main>
+
+        <nav class="tabbar" id="tabbar" aria-label="底部导航">
+          <button class="tab active" data-tab="monitor" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h3.8l2.4-6.5 4.4 13 2.3-6.5h6.1"/></svg>
+            <span>监测</span>
+          </button>
+          <button class="tab" data-tab="alarm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.6 8.5-2.6 8.5h17.2S18 15 18 8.5Z"/><path d="M13.8 20.5a2 2 0 0 1-3.6 0"/></svg>
+            <span>告警</span>
+            <i class="badge" id="badge">1</i>
+          </button>
+          <button class="tab" data-tab="archive" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.2"/><circle cx="9" cy="11" r="2"/><path d="M6.2 16c.7-1.7 4.9-1.7 5.6 0"/><path d="M15.5 10.5h3"/><path d="M15.5 14h2.2"/></svg>
+            <span>档案</span>
+          </button>
+          <button class="tab" data-tab="mine" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/></svg>
+            <span>我的</span>
+          </button>
+        </nav>
+
+        <div class="toast" id="toast" role="status"></div>
       </div>
-      <header class="appbar">
-        <div class="appbar-sub">智检行者 | 监护人：张玮城（主监护）</div>
-        <div class="appbar-title" id="pageTitle">老人跌倒监测</div>
-      </header>
-
-      <main id="view" class="view" aria-live="polite"></main>
-
-      <nav class="tabbar" id="tabbar">
-        <button class="tab active" data-tab="monitor"><span class="ico">□</span>监测</button>
-        <button class="tab" data-tab="alarm"><span class="ico">△</span>告警<i class="badge" id="badge">1</i></button>
-        <button class="tab" data-tab="archive"><span class="ico">▤</span>档案</button>
-        <button class="tab" data-tab="mine"><span class="ico">◎</span>我的</button>
-      </nav>
     </div>
-    <aside class="note">
-      <b>智检行者 · 课程设计 APP 交互原型</b><br>
-      项目：基于毫米波雷达的老人跌倒监测 APP 数据库设计<br>
-      口径：12 个数据结构 / 84 个数据项 · 13 个关系模式 · 8 类子模式<br>
-      风格：黑白专利附图线稿 · 点击底部四 Tab 与告警处置按钮体验闭环<br>
-      对应报告界面：UI-01 ～ UI-07
-    </aside>
+    <p class="hint">交互原型 · 点击底部标签切换页面，待处理告警可体验完整处理流程</p>
   </div>
   <script src="app.js"></script>
 </body>
